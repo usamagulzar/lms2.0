@@ -73,7 +73,7 @@ section{padding:80px 0;border-top:1px solid var(--line)}
 .t p+p{margin-top:12px}
 .t ul{margin:16px 0 0 20px;color:var(--mut)}.t li{margin-top:6px}
 .t .k{font-size:14px;font-weight:600;color:var(--a);margin-bottom:8px}
-.list{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;margin-top:36px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.tags span{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:500;font-size:15.5px;background:#fff}.list{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;margin-top:36px}
 .list div{border-top:1px solid var(--line);padding-top:16px}
 .list h3{font-size:17px}.list p{font-size:15.5px}
 .cmp{position:relative;margin-top:32px;border:1px solid var(--line);border-radius:10px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y}
@@ -83,16 +83,36 @@ section{padding:80px 0;border-top:1px solid var(--line)}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
 .cmp .lb{position:absolute;top:12px;padding:3px 10px;border-radius:6px;background:#000b;color:#fff;font-size:13px;font-weight:600;pointer-events:none}
 .cmp .lb.l{left:12px}.cmp .lb.r{right:12px}
-.sw{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
-.sw button{display:flex;align-items:center;gap:8px;font:500 14.5px Inter,sans-serif;color:var(--fg);background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px 7px 8px;cursor:pointer}
-.sw button i{width:16px;height:16px;border-radius:50%;background:var(--sc)}
-.sw button[aria-pressed=true]{border-color:var(--fg)}
-.mock{margin-top:22px;max-width:380px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
-.mh{background:var(--a);color:#fff;font-weight:600;padding:14px 16px}
-.mb{padding:14px 16px;font-size:14px;color:var(--mut)}
-.mb b.code{color:var(--a);background:color-mix(in srgb,var(--a) 12%,#fff);padding:1px 7px;border-radius:5px;margin-right:6px;font-size:13px}
-.mb .nb{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--a);background:color-mix(in srgb,var(--a) 12%,#fff);padding:2px 9px;border-radius:99px}
-.mb .ln{margin-top:12px;color:var(--a);font-weight:500}
+
+.hb{--band:#112b4f;margin-top:20px;background:var(--band);color:#fff;border-radius:8px;box-shadow:0 1px 3px #1018281a;transition:background .2s;font-family:Inter,system-ui,sans-serif}
+.hb[data-accent=teal]{--band:#0f766e}.hb[data-accent=gold]{--band:#8f6200}.hb[data-accent=crimson]{--band:#991b1e}.hb[data-accent=pink]{--band:#be185d}.hb[data-accent=violet]{--band:#6d28d9}.hb[data-accent=emerald]{--band:#047857}.hb[data-accent=orange]{--band:#c2410c}
+.hb-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:16px 16px 14px}
+.hb-title{font:600 22px/1.25 Inter,sans-serif;letter-spacing:-.01em;margin-bottom:8px}
+.hb-chips{font-size:13.5px;color:#ffffffb8;display:flex;flex-wrap:wrap}
+.hb-chips span+span::before{content:"\00b7";margin:0 9px;color:#ffffff66}
+.hb-acc{position:relative;flex:none}
+.hb-btn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px solid #ffffff59;border-radius:8px;background:transparent;color:#fff;font:500 12.5px/1 Inter,sans-serif;cursor:pointer}
+.hb-btn:hover,.hb-btn[aria-expanded=true]{background:#ffffff1f}
+.hb-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:5;padding:12px;border:1px solid #e3e6ec;border-radius:10px;background:#fff;color:#14171f;box-shadow:0 8px 24px #0000002e}
+.hb-pop p{color:#566074;font:500 12px/1.2 Inter,sans-serif;margin:0 0 10px;white-space:nowrap}
+.hb-row{display:grid;grid-template-columns:repeat(4,28px);gap:10px}
+.hb-row button{width:28px;height:28px;border:0;border-radius:50%;background:var(--sw);cursor:pointer;display:grid;place-items:center;color:#fff;font-size:14px;line-height:1}
+.hb-row button[aria-checked=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--sw)}
+.hb-due{border-top:1px solid #ffffff29;background:#00000024;border-radius:0 0 8px 8px}
+.hb-head{padding:8px 16px 0;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#ffffff99}
+.hb-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.hb-cell{--st:#6ee7b7;display:flex;flex-direction:column;gap:4px;padding:12px 16px 16px;border-left:1px solid #ffffff24;box-shadow:inset 0 2px 0 var(--st)}
+.hb-cell:first-child{border-left:0}
+.hb-cell[data-st=soon]{--st:#fbbf24}.hb-cell[data-st=urgent]{--st:#fb923c}
+.hb-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:#ffffffe0;font-weight:600}
+.hb-meta b{padding:1px 7px;border-radius:3px;background:#ffffff24;color:#fff;font-size:11px;letter-spacing:.04em}
+.hb-t{font:500 14px/1.35 Inter,sans-serif;color:#fff}
+.hb-when{font-size:12px;color:#ffffffa6;margin-bottom:8px}
+.hb-clock{display:inline-flex;align-items:center;gap:9px;color:var(--st);margin-top:auto}
+.hb-clock svg{flex:none}.hb-clock em{font-style:normal;font-size:12px;color:#ffffff99;font-weight:500}
+.hb-timer{display:inline-flex;align-items:baseline;gap:9px;font:700 24px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.hb-timer i{font-style:normal;font-size:12px;font-weight:600;opacity:.75;margin-left:2px}
+@media(max-width:860px){.hb-chips{gap:2px 16px}.hb-chips span+span::before{display:none}.hb-grid{grid-template-columns:1fr}.hb-cell{border-left:0;border-top:1px solid #ffffff24}.hb-cell:first-child{border-top:0}.hb-title{font-size:19px}}
 .pops{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;align-items:flex-start}
 .pops .shot{width:min(330px,100%)}
 .steps{margin:28px 0 28px 22px;color:var(--mut)}.steps li{margin-top:10px;padding-left:6px}.steps b{color:var(--fg)}
@@ -131,7 +151,7 @@ footer a{color:var(--fg)}
 <main id="top">
 <section class="hero" style="border:0"><div class="w">
   <h1>A better NUST LMS, right in your browser.</h1>
-  <p class="lead">LMS 2.0 is a free Chrome extension. It puts your deadlines at the top of the dashboard, lets you preview lecture files without downloading them, and saves a whole course as one ZIP.</p>
+  <p class="lead">A free Chrome extension. See your deadlines first, preview files without downloading, and save a whole course as one ZIP.</p>
   <div class="actions"><a class="btn" data-install href="#install">Add to Chrome, it's free</a><a class="btn o" href="#features">See what it does</a></div>
   <p class="small">Works in Chrome, Edge and Brave. Made by a NUST student; not affiliated with NUST.</p>
   <div class="shot"><img src="assets/dashboard-light.webp" alt="LMS 2.0 dashboard showing upcoming deadlines with countdowns above course cards" width="1917" height="1075" fetchpriority="high"></div>
@@ -139,45 +159,42 @@ footer a{color:var(--fg)}
 
 <section id="features" class="alt"><div class="w">
   <h2>What you get</h2>
-  <p class="lead">Everything below is already in your LMS once the extension is installed. There is nothing to set up.</p>
+  
 
   <div class="row" style="margin-top:56px">
     <div class="t"><div class="k">Deadlines</div><h3 style="font-size:28px;margin-bottom:12px">See what's due, and how long you have</h3>
-      <p>Your next deadlines sit at the top of the dashboard and on every course page, counting down to the second. They change colour as time runs out: amber under 24 hours, orange under 3, red once overdue.</p>
-      <ul><li>Work you've already submitted drops off the list</li><li>You can hide any deadline you don't need</li></ul></div>
+      <p>Live countdowns on your dashboard and every course page. They turn amber, orange and red as time runs out.</p></div>
     <div class="shot"><img src="assets/deadlines.webp" alt="Deadline strip with live countdowns" width="1782" height="342" loading="lazy"></div>
   </div>
 
   <div class="row rev">
     <div class="t"><div class="k">Preview</div><h3 style="font-size:28px;margin-bottom:12px">Open files without downloading them</h3>
-      <p>Click Preview and the file opens in a panel next to the course. Slides, PDFs, Word and Excel files, images, video, audio and more than 90 kinds of code and text files all work. There is a separate Download button when you do want the file.</p></div>
+      <p>Slides, PDFs, Word, Excel, images and 90+ code types open in a panel beside the course.</p></div>
     <div class="shot"><img src="assets/course-preview.webp" alt="A PowerPoint lecture previewed beside the course page" width="1918" height="1075" loading="lazy"></div>
   </div>
 
   <div class="row">
     <div class="t"><div class="k">Assignments</div><h3 style="font-size:28px;margin-bottom:12px">Check your submission before it's graded</h3>
-      <p>The assignment page shows the opened and due dates, your submission status and whether you handed in early. Your uploaded code opens with line numbers, so you can confirm you attached the right file.</p></div>
+      <p>Status and dates at a glance, and your uploaded code opens with line numbers.</p></div>
     <div class="shot"><img src="assets/assignment-preview.webp" alt="Assignment page with a Python submission previewed" width="1918" height="1075" loading="lazy"></div>
   </div>
 
   <div class="row rev">
     <div class="t"><div class="k">Downloads</div><h3 style="font-size:28px;margin-bottom:12px">Get a whole course as one ZIP</h3>
-      <p>Pick a course and the files are sorted into folders like Lectures, Labs and Assignments, week by week. Untick anything you don't want. Solutions and other sections' files are never included.</p>
-      <p><b style="color:var(--fg)">Or let it download for you.</b> Choose a folder once, and new uploads are saved there in the background whenever you open the LMS.</p></div>
+      <p>Sorted into Lectures, Labs and Assignments by week. Or pick a folder once and new uploads save themselves.</p></div>
     <div class="shot"><img src="assets/zip-picker.webp" alt="ZIP download picker listing files by type and week" width="1800" height="1004" loading="lazy"></div>
   </div>
 
   <div class="row">
     <div class="t"><div class="k">Your section</div><h3 style="font-size:28px;margin-bottom:12px">Only what's meant for you</h3>
-      <p>Set your section once and other sections' labs, deadlines and files are hidden, including in ZIPs and auto-downloads. Items shared between sections, like "Sec A &amp; B", stay. Tick "Show all sections" any time.</p>
-      <p>When an instructor uploads or changes a file, the course shows a badge, and one click jumps to it.</p></div>
+      <p>Set your section once and other sections' items disappear. New or updated files get a badge that jumps to them.</p></div>
     <div class="shot"><img src="assets/course-tools.webp" alt="Course page with section switch, search and type filters" width="1003" height="640" loading="lazy"></div>
   </div>
 </div></section>
 
 <section><div class="w">
   <h2>Looks the way you like it</h2>
-  <p class="lead">A cleaner layout with a sidebar that opens when you hover it (pin it with Ctrl+B). Choose light, dark or automatic. Drag the handle to compare.</p>
+  <p class="lead">Light or dark, with a sidebar that opens on hover. Drag to compare.</p>
   <div class="cmp" id="cmp">
     <img src="assets/dashboard-light.webp" alt="Dashboard in light mode" width="1917" height="1075" loading="lazy">
     <div class="top"><img src="assets/dashboard-dark.webp" alt="Dashboard in dark mode" width="1918" height="1075" loading="lazy"></div>
@@ -186,14 +203,26 @@ footer a{color:var(--fg)}
     <input type="range" min="0" max="100" value="50" aria-label="Compare light and dark mode">
   </div>
   <h3 style="margin-top:56px">Eight accent colours</h3>
-  <p>Blue, Teal, Gold, Crimson, Pink, Violet, Emerald or Orange. Try one here; the page changes with it.</p>
-  <div class="sw" id="sw"></div>
-  <div class="mock" aria-hidden="true"><div class="mh">Computer Networks</div><div class="mb"><b class="code">EE-347</b> 2K25 (Fall 2026)<br><span class="nb">2 new files uploaded</span><div class="ln">Course &middot; Grades &middot; Activities &middot; Participants</div></div></div>
+  <div class="hb" id="hb" data-accent="navy">
+    <div class="hb-top">
+      <div><div class="hb-title">Good evening, Usama Gulzar!</div>
+        <div class="hb-chips"><span>BSCS-15</span><span>Section A</span><span>3rd Semester (Fall 2026)</span></div></div>
+      <div class="hb-acc"><button class="hb-btn" id="hbBtn" aria-expanded="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.500" r="1"/><circle cx="16" cy="10" r="1"/></svg>Accent</button>
+        <div class="hb-pop" id="hbPop" hidden><p>Accent colour</p><div class="hb-row" id="hbRow" role="radiogroup"></div></div></div>
+    </div>
+    <div class="hb-due"><div class="hb-head">Upcoming deadlines</div>
+      <div class="hb-grid">
+        <div class="hb-cell" data-st="ok"><div class="hb-meta"><b>EE-347</b><span>Computer Networks</span></div><div class="hb-t">Assignment 2 Subnetting</div><div class="hb-when">Assignment &middot; Due Thu, Dec 17, 11:59 PM</div><div class="hb-clock"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="hb-timer" data-end="105178"></span><em>left</em></div></div>
+        <div class="hb-cell" data-st="soon"><div class="hb-meta"><b>CS-272</b><span>Artificial Intelligence</span></div><div class="hb-t">Lab 12 Submission</div><div class="hb-when">Assignment &middot; Due Fri, Dec 18, 12:00 AM</div><div class="hb-clock"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="hb-timer" data-end="61200"></span><em>left</em></div></div>
+        <div class="hb-cell" data-st="urgent"><div class="hb-meta"><b>CS-250</b><span>Data Structures</span></div><div class="hb-t">Lab 13 Submission</div><div class="hb-when">Assignment &middot; Due Wed, Dec 16, 11:59 PM</div><div class="hb-clock"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="hb-timer" data-end="8400"></span><em>left</em></div></div>
+      </div></div>
+  </div>
+  <p class="small">Click Accent to try them. This is the dashboard header from the extension.</p>
 </div></section>
 
 <section class="alt"><div class="w">
   <h2>The toolbar popup</h2>
-  <p class="lead">Click the icon to see your next deadline, everything due this week, your courses, and shortcuts to the download tools, without opening the LMS first.</p>
+  <p class="lead">Next deadline, this week's work and your courses, one click from any tab.</p>
   <div class="pops">
     <div class="shot"><img src="assets/popup-deadlines.webp" alt="Popup with the next deadline and this week's deadlines" width="800" height="1058" loading="lazy"></div>
     <div class="shot"><img src="assets/popup-settings.webp" alt="Popup settings with Download center, Auto sync and section" width="800" height="1058" loading="lazy"></div>
@@ -201,64 +230,41 @@ footer a{color:var(--fg)}
 </div></section>
 
 <section><div class="w">
-  <h2>The full list</h2>
-  <div class="list">
-    <div><h3>Live preview</h3><p>Slides, PDFs, documents and code open on the page.</p></div>
-    <div><h3>New design and sidebar</h3><p>A cleaner LMS with a sidebar that stays out of the way.</p></div>
-    <div><h3>Deadline trackers</h3><p>Countdowns on the dashboard and each course page.</p></div>
-    <div><h3>Your section only</h3><p>Other sections' items are hidden.</p></div>
-    <div><h3>Longer sessions</h3><p>Stay signed in for as long as your browser is open.</p></div>
-    <div><h3>ZIP downloader</h3><p>A whole course, sorted into folders.</p></div>
-    <div><h3>Auto downloader</h3><p>New uploads saved to a folder you choose.</p></div>
-    <div><h3>Eight accent colours</h3><p>Pick the one you like.</p></div>
-    <div><h3>Dark mode</h3><p>Light, dark or automatic.</p></div>
-    <div><h3>New and updated file alerts</h3><p>Badges that jump to the new file.</p></div>
-  </div>
+  <h2>All ten, in short</h2>
+  <div class="tags"><span>Live preview</span><span>New design + sidebar</span><span>Deadline trackers</span><span>Your section only</span><span>Extended sessions</span><span>ZIP downloader</span><span>Auto downloader</span><span>8 accent colours</span><span>Dark mode</span><span>New file alerts</span></div>
 </div></section>
 
 <section id="privacy" class="alt"><div class="w">
-  <div class="row">
-    <div class="t"><h2>Your account stays yours</h2>
-      <p>LMS 2.0 has no servers, no analytics and no ads. It's your browser talking to the LMS, the same as it does when you browse yourself.</p></div>
-    <div class="t"><ul style="margin:0 0 0 20px">
-      <li><b style="color:var(--fg)">No password.</b> You sign in on the real LMS page. The extension never sees or stores it.</li>
-      <li><b style="color:var(--fg)">Data stays on your computer.</b> Settings and caches live in your browser, and removing the extension deletes them.</li>
-      <li><b style="color:var(--fg)">One website.</b> It can only reach lms.nust.edu.pk.</li>
-      <li><b style="color:var(--fg)">It doesn't change anything.</b> It never submits, edits or deletes on your account, and it doesn't run on quiz pages.</li></ul>
-      <p style="margin-top:14px"><a href="PRIVACY.md">Read the privacy policy</a></p></div>
-  </div>
+  <h2>Your account stays yours</h2>
+  <div class="tags" style="margin-top:20px"><span>Never sees your password</span><span>No servers or analytics</span><span>Only talks to lms.nust.edu.pk</span><span>Never changes anything on your account</span><span>Skips quiz pages</span></div>
+  <p class="small"><a href="PRIVACY.md">Privacy policy</a></p>
 </div></section>
 
 <section id="install"><div class="w">
   <h2>Install it</h2>
-  <ol class="steps">
-    <li><b>Open the Chrome Web Store page</b> and click Add to Chrome. In Edge, allow extensions from other stores first.</li>
-    <li><b>Go to lms.nust.edu.pk</b> and sign in as usual.</li>
-    <li><b>That's it.</b> Pin the icon to your toolbar if you want your next deadline one click away.</li>
-  </ol>
+  <ol class="steps"><li><b>Add to Chrome</b> from the Web Store.</li><li><b>Open lms.nust.edu.pk</b> and sign in.</li><li><b>Done.</b> Pin the icon for one-click deadlines.</li></ol>
   <a class="btn" data-install href="#install">Add to Chrome, it's free</a>
-  <p class="small">Chrome 116 or newer, or Edge, Brave, Opera or Vivaldi. A Firefox version is on the way.</p>
+  <p class="small">Chrome 116+, Edge, Brave, Opera or Vivaldi. Firefox is on the way.</p>
 </div></section>
 
 <section id="faq" class="alt"><div class="w">
   <h2>Questions</h2>
   <div class="faq">
-    <details><summary>Is it safe? Can it see my password?</summary><p>It never sees or stores your password. You sign in on the real LMS page. There are no servers, analytics or ads, it only talks to lms.nust.edu.pk, and it never submits, edits or deletes anything on your account. Quizzes are never touched.</p></details>
-    <details><summary>What data does it use, and where does it go?</summary><p>It stays in your browser: your settings, a short cache of deadlines and courses, and a fingerprint of each course's file list used to spot new files. Downloads go only to the folder you choose. Removing the extension deletes it all. <a href="PRIVACY.md">Privacy policy</a>.</p></details>
-    <details><summary>Will it work with my LMS?</summary><p>It's built for the NUST LMS at lms.nust.edu.pk, for every school and programme. It doesn't work on other universities' Moodle sites or on Qalam.</p></details>
-    <details><summary>Which browsers does it support?</summary><p>Chrome 116 or newer, plus Edge, Brave, Opera, Vivaldi and other Chromium browsers, all from the Chrome Web Store. A Firefox version is on the way.</p></details>
-    <details><summary>Will I still get logged out?</summary><p>While your browser is open it keeps your session active. When you close the browser or sign out, it stops. Any fixed time limit NUST sets still applies.</p></details>
-    <details><summary>Will it download other sections' files or solutions?</summary><p>No. With your section set, ZIPs and auto-downloads skip other sections' items. Solutions and your own submissions are never included in a ZIP.</p></details>
-    <details><summary>How do updates work?</summary><p>Your browser installs new versions automatically and keeps your settings.</p></details>
-    <details><summary>Can I switch back to the normal LMS look?</summary><p>Yes. Turn off "LMS 2.0 theme" in the popup's settings and pages look as they did before.</p></details>
-    <details><summary>Is it official? Does it cost anything?</summary><p>It's free, with no ads. It's an independent student project and isn't affiliated with or endorsed by NUST.</p></details>
-    <details><summary>Who made it?</summary><p>Usama Gulzar, a Computer Science undergraduate at SEECS, NUST. You can reach him at <a href="https://usamagulzar.com/">usamagulzar.com</a> or on <a href="https://www.linkedin.com/in/usamagulzarpk/">LinkedIn</a>.</p></details>
+    <details><summary>Is it safe? Can it see my password?</summary><p>No. You sign in on the real LMS page, and it only talks to lms.nust.edu.pk. It never submits or changes anything.</p></details>
+    <details><summary>What data does it use?</summary><p>Only settings and caches in your own browser. Nothing is sent anywhere. <a href="PRIVACY.md">Privacy policy</a>.</p></details>
+    <details><summary>Will it work with my LMS?</summary><p>If you use lms.nust.edu.pk, yes, for every school and programme. Not other universities or Qalam.</p></details>
+    <details><summary>Which browsers?</summary><p>Chrome 116+, Edge, Brave, Opera and Vivaldi. Firefox is on the way.</p></details>
+    <details><summary>Will I still get logged out?</summary><p>Not while your browser is open. Any fixed limit set by NUST still applies.</p></details>
+    <details><summary>Does it download other sections' files?</summary><p>No. Other sections' items and solutions are skipped.</p></details>
+    <details><summary>Can I go back to the normal look?</summary><p>Yes. Turn off "LMS 2.0 theme" in the popup settings.</p></details>
+    <details><summary>Is it official? Is it free?</summary><p>Free, no ads. An independent student project, not affiliated with NUST.</p></details>
+    <details><summary>Who made it?</summary><p>Usama Gulzar, CS undergraduate at SEECS. <a href="https://usamagulzar.com/">usamagulzar.com</a></p></details>
   </div>
 </div></section>
 
 <section class="final"><div class="w">
   <h2>Try it on your next deadline</h2>
-  <p class="lead" style="margin-bottom:24px">It takes about 30 seconds to install, and you can remove it at any time.</p>
+  
   <div class="actions"><a class="btn" data-install href="#install">Add to Chrome, it's free</a><a class="btn o" href="https://pay.usamagulzar.com/">Support the project</a></div>
 </div></section>
 </main>
@@ -277,10 +283,16 @@ document.querySelectorAll('[data-install]').forEach(a=>{a.href=INSTALL_URL;a.tar
 const mcta=document.getElementById('mcta');
 addEventListener('scroll',()=>mcta.classList.toggle('on',scrollY>600&&scrollY<document.body.scrollHeight-innerHeight-400),{passive:true});
 const cmp=document.getElementById('cmp');cmp.querySelector('input').addEventListener('input',e=>cmp.style.setProperty('--p',e.target.value+'%'));
-const A=[["Blue","#1d4ed8"],["Teal","#0f766e"],["Gold","#a16207"],["Crimson","#be123c"],["Pink","#be185d"],["Violet","#6d28d9"],["Emerald","#047857"],["Orange","#c2410c"]];
-const sw=document.getElementById('sw');
-A.forEach(([n,c],i)=>{const b=document.createElement('button');b.style.setProperty('--sc',c);b.setAttribute('aria-pressed',i==0);b.append(document.createElement('i'),n);
-  b.onclick=()=>{[...sw.children].forEach(x=>x.setAttribute('aria-pressed',x==b));document.documentElement.style.setProperty('--a',c)};sw.append(b)});
+const hb=document.getElementById('hb'),hbBtn=document.getElementById('hbBtn'),hbPop=document.getElementById('hbPop'),hbRow=document.getElementById('hbRow');
+[['navy','Blue','#2563eb'],['teal','Teal','#0d9488'],['gold','Gold','#ca8a04'],['crimson','Crimson','#dc2626'],['pink','Pink','#db2777'],['violet','Violet','#7c3aed'],['emerald','Emerald','#059669'],['orange','Orange','#ea580c']].forEach(([k,n,c])=>{
+  const b=document.createElement('button');b.style.setProperty('--sw',c);b.setAttribute('role','radio');b.setAttribute('aria-label',n);b.title=n;b.setAttribute('aria-checked',k==='navy');
+  b.onclick=()=>{hb.dataset.accent=k;[...hbRow.children].forEach(x=>x.setAttribute('aria-checked',x===b));};hbRow.append(b)});
+hbBtn.onclick=e=>{e.stopPropagation();const o=hbPop.hidden;hbPop.hidden=!o;hbBtn.setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>{if(!hbPop.contains(e.target)){hbPop.hidden=true;hbBtn.setAttribute('aria-expanded',false)}});
+const t0=Date.now(),timers=[...document.querySelectorAll('.hb-timer')],p2=n=>String(n).padStart(2,'0');
+function tick(){const el=(Date.now()-t0)/1000;timers.forEach(t=>{const s=Math.max(0,Math.floor(+t.dataset.end-el)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
+  t.innerHTML=(d?'<span><b>'+d+'</b><i>d</i></span>':'')+'<span><b>'+p2(h)+'</b><i>h</i></span><span><b>'+p2(m)+'</b><i>m</i></span><span><b>'+p2(x)+'</b><i>s</i></span>'})}
+tick();setInterval(tick,1000);
 const zoom=document.getElementById('zoom'),bigImg=document.getElementById('big');
 document.querySelectorAll('.shot').forEach(d=>{d.tabIndex=0;const o=()=>{const i=d.querySelector('img');bigImg.src=i.src;bigImg.alt=i.alt;zoom.showModal()};d.addEventListener('click',o);d.addEventListener('keydown',e=>{if(e.key==='Enter')o()})});
 zoom.onclick=()=>zoom.close();
