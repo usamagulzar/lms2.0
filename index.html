@@ -61,7 +61,7 @@ p{color:var(--mut)}
 .brand img{width:30px;height:30px;border-radius:7px}
 .nav a.l{color:var(--mut);text-decoration:none;font-size:15px}.nav a.l:hover{color:var(--fg)}
 .nav .btn{padding:8px 16px;font-size:15px}
-.hero{padding:72px 0 56px}
+.hero{padding:72px 0 8px}
 .hero .lead{margin:20px 0 28px}
 .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .small{font-size:14px;color:var(--mut);margin-top:14px}
@@ -176,7 +176,35 @@ footer a{color:var(--fg)}
   <p class="lead">A free Chrome extension. See your deadlines first, preview files without downloading, and save a whole course as one ZIP.</p>
   <div class="actions"><a class="btn" data-install href="#install">Add to Chrome, it's free</a><a class="btn o" href="#features">See what it does</a></div>
   <p class="small">Works in Chrome, Edge and Brave. Made by a NUST student; not affiliated with NUST.</p>
-  <div class="shot"><img src="assets/dashboard-light.webp" alt="LMS 2.0 dashboard showing upcoming deadlines with countdowns above course cards" width="1917" height="1075" fetchpriority="high"></div>
+</div></section>
+
+<section style="border:0;padding-top:48px"><div class="w">
+  <h2>Looks the way you like it</h2>
+  <p class="lead">Light or dark, with a sidebar that opens on hover. Drag to compare.</p>
+  <div class="cmp" id="cmp">
+    <img src="assets/dashboard-light.webp" alt="Dashboard in light mode" width="1917" height="1075" loading="lazy">
+    <div class="top"><img src="assets/dashboard-dark.webp" alt="Dashboard in dark mode" width="1918" height="1075" loading="lazy"></div>
+    <div class="bar"><div class="knob">&#8596;</div></div>
+    <span class="lb l">Light</span><span class="lb r">Dark</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare light and dark mode">
+  </div>
+  <h3 style="margin-top:56px">Eight accent colours</h3>
+  <div class="hbw"><div class="hint" id="hint" aria-hidden="true"><span>Click here</span><svg viewBox="0 0 120 70" width="120" height="70" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8c26-8 62-4 82 24 6 8 9 16 10 24"/><path d="M84 46l14 12 10-16"/></svg></div>
+  <div class="hb" id="hb" data-accent="navy">
+    <div class="hb-top">
+      <div><div class="hb-title">Good evening, Usama Gulzar!</div>
+        <div class="hb-chips"><span>BSCS-15</span><span>Section A</span><span>3rd Semester (Fall 2026)</span></div></div>
+      <div class="hb-acc"><button class="hb-btn" id="hbBtn" aria-expanded="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.500" r="1"/><circle cx="16" cy="10" r="1"/></svg>Accent</button>
+        <div class="hb-pop" id="hbPop" hidden><p>Accent colour</p><div class="hb-row" id="hbRow" role="radiogroup"></div></div></div>
+    </div>
+    <div class="hb-due"><div class="hb-head">Upcoming deadlines</div>
+      <div class="hb-grid">
+        <div class="hb-cell" data-st="ok"><div class="hb-meta"><b>EE-347</b><span>Computer Networks</span></div><div class="hb-t">Assignment 2 Subnetting</div><div class="hb-when">Assignment &middot; Due Thu, Dec 17, 11:59 PM</div><div class="hb-clock"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="hb-timer" data-end="105178"></span><em>left</em></div></div>
+        <div class="hb-cell" data-st="soon"><div class="hb-meta"><b>CS-272</b><span>Artificial Intelligence</span></div><div class="hb-t">Lab 12 Submission</div><div class="hb-when">Assignment &middot; Due Fri, Dec 18, 12:00 AM</div><div class="hb-clock"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="hb-timer" data-end="61200"></span><em>left</em></div></div>
+        <div class="hb-cell" data-st="urgent"><div class="hb-meta"><b>CS-250</b><span>Data Structures</span></div><div class="hb-t">Lab 13 Submission</div><div class="hb-when">Assignment &middot; Due Wed, Dec 16, 11:59 PM</div><div class="hb-clock"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="hb-timer" data-end="8400"></span><em>left</em></div></div>
+      </div></div>
+  </div></div>
+  <p class="small">Click Accent to try them. This is the dashboard header from the extension.</p>
 </div></section>
 
 <section id="features" class="alt"><div class="w">
@@ -212,35 +240,6 @@ footer a{color:var(--fg)}
       <p>Set your section once and other sections' items disappear. New or updated files get a badge that jumps to them.</p></div>
     <div class="shot"><img src="assets/course-tools.webp" alt="Course page with section switch, search and type filters" width="1003" height="640" loading="lazy"></div>
   </div>
-</div></section>
-
-<section><div class="w">
-  <h2>Looks the way you like it</h2>
-  <p class="lead">Light or dark, with a sidebar that opens on hover. Drag to compare.</p>
-  <div class="cmp" id="cmp">
-    <img src="assets/dashboard-light.webp" alt="Dashboard in light mode" width="1917" height="1075" loading="lazy">
-    <div class="top"><img src="assets/dashboard-dark.webp" alt="Dashboard in dark mode" width="1918" height="1075" loading="lazy"></div>
-    <div class="bar"><div class="knob">&#8596;</div></div>
-    <span class="lb l">Light</span><span class="lb r">Dark</span>
-    <input type="range" min="0" max="100" value="50" aria-label="Compare light and dark mode">
-  </div>
-  <h3 style="margin-top:56px">Eight accent colours</h3>
-  <div class="hbw"><div class="hint" id="hint" aria-hidden="true"><span>Click here</span><svg viewBox="0 0 120 70" width="120" height="70" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8c26-8 62-4 82 24 6 8 9 16 10 24"/><path d="M84 46l14 12 10-16"/></svg></div>
-  <div class="hb" id="hb" data-accent="navy">
-    <div class="hb-top">
-      <div><div class="hb-title">Good evening, Usama Gulzar!</div>
-        <div class="hb-chips"><span>BSCS-15</span><span>Section A</span><span>3rd Semester (Fall 2026)</span></div></div>
-      <div class="hb-acc"><button class="hb-btn" id="hbBtn" aria-expanded="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.500" r="1"/><circle cx="16" cy="10" r="1"/></svg>Accent</button>
-        <div class="hb-pop" id="hbPop" hidden><p>Accent colour</p><div class="hb-row" id="hbRow" role="radiogroup"></div></div></div>
-    </div>
-    <div class="hb-due"><div class="hb-head">Upcoming deadlines</div>
-      <div class="hb-grid">
-        <div class="hb-cell" data-st="ok"><div class="hb-meta"><b>EE-347</b><span>Computer Networks</span></div><div class="hb-t">Assignment 2 Subnetting</div><div class="hb-when">Assignment &middot; Due Thu, Dec 17, 11:59 PM</div><div class="hb-clock"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="hb-timer" data-end="105178"></span><em>left</em></div></div>
-        <div class="hb-cell" data-st="soon"><div class="hb-meta"><b>CS-272</b><span>Artificial Intelligence</span></div><div class="hb-t">Lab 12 Submission</div><div class="hb-when">Assignment &middot; Due Fri, Dec 18, 12:00 AM</div><div class="hb-clock"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="hb-timer" data-end="61200"></span><em>left</em></div></div>
-        <div class="hb-cell" data-st="urgent"><div class="hb-meta"><b>CS-250</b><span>Data Structures</span></div><div class="hb-t">Lab 13 Submission</div><div class="hb-when">Assignment &middot; Due Wed, Dec 16, 11:59 PM</div><div class="hb-clock"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="hb-timer" data-end="8400"></span><em>left</em></div></div>
-      </div></div>
-  </div></div>
-  <p class="small">Click Accent to try them. This is the dashboard header from the extension.</p>
 </div></section>
 
 <section class="alt"><div class="w">
