@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lms20-eight.vercel.app/sitemap.xml
+Sitemap: https://lms.usamagulzar.com/sitemap.xml
