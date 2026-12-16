@@ -126,10 +126,10 @@ section{padding:80px 0;border-top:1px solid var(--line)}
 .cv-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 8px;margin:0 -24px;padding-left:24px;padding-right:24px;scroll-padding-left:24px;cursor:grab;-webkit-overflow-scrolling:touch}
 .cv-track::-webkit-scrollbar{display:none}
 .cv-track.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
-.card{flex:none;width:min(300px,78vw);scroll-snap-align:start;background:var(--alt);border:1px solid var(--line);border-radius:12px;padding:24px;min-height:190px;display:flex;flex-direction:column}
-.card .n{font-size:13px;font-weight:600;color:var(--a);letter-spacing:.04em}
-.card h3{font-size:20px;margin:14px 0 8px}
+.card{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease,box-shadow .25s ease;will-change:transform;flex:none;width:min(300px,78vw);scroll-snap-align:start;background:var(--alt);border:1px solid var(--line);border-radius:12px;padding:22px 24px;min-height:128px;display:flex;flex-direction:column}
+.card h3{font-size:20px;margin:0 0 8px}
 .card p{font-size:15.5px;line-height:1.5}
+.card.tilt{transition:box-shadow .25s ease;box-shadow:0 10px 22px -12px rgba(15,23,42,.28)}
 .cv-nav{display:flex;gap:8px;margin-top:16px;align-items:center}
 .cv-nav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer;color:var(--fg)}
 .cv-nav button:hover:not(:disabled){background:var(--alt)}.cv-nav button:disabled{opacity:.35;cursor:default}
@@ -253,8 +253,8 @@ footer a{color:var(--fg)}
 
 <section><div class="w">
   <h2>Ten things it adds</h2>
-  <div class="cv"><div class="cv-track" id="cvt"><div class="card"><div class="n">01 / 10</div><h3>Live preview</h3><p>Open slides, PDFs and code without downloading.</p></div><div class="card"><div class="n">02 / 10</div><h3>New design + sidebar</h3><p>A cleaner LMS. The sidebar opens on hover; Ctrl+B pins it.</p></div><div class="card"><div class="n">03 / 10</div><h3>Deadline trackers</h3><p>Live countdowns that turn amber, orange, then red.</p></div><div class="card"><div class="n">04 / 10</div><h3>Your section only</h3><p>Other sections' items quietly disappear.</p></div><div class="card"><div class="n">05 / 10</div><h3>Extended sessions</h3><p>Stay signed in for as long as your browser is open.</p></div><div class="card"><div class="n">06 / 10</div><h3>ZIP downloader</h3><p>A whole course in one file, sorted into folders.</p></div><div class="card"><div class="n">07 / 10</div><h3>Auto downloader</h3><p>New uploads save to a folder you pick.</p></div><div class="card"><div class="n">08 / 10</div><h3>8 accent colours</h3><p>Blue, Teal, Gold, Crimson, Pink, Violet, Emerald, Orange.</p></div><div class="card"><div class="n">09 / 10</div><h3>Dark mode</h3><p>Light, dark or automatic.</p></div><div class="card"><div class="n">10 / 10</div><h3>New file alerts</h3><p>A badge on new or updated files, one click to jump there.</p></div></div>
-  <div class="cv-nav"><button id="cvp" aria-label="Previous">&#8592;</button><button id="cvn" aria-label="Next">&#8594;</button><span id="cvc">1 / 10</span></div></div>
+  <div class="cv"><div class="cv-track" id="cvt"><div class="card"><h3>New design + sidebar</h3><p>A cleaner LMS. The sidebar opens on hover; Ctrl+B pins it.</p></div><div class="card"><h3>Dark mode</h3><p>Light, dark or automatic.</p></div><div class="card"><h3>8 accent colours</h3><p>Blue, Teal, Gold, Crimson, Pink, Violet, Emerald, Orange.</p></div><div class="card"><h3>Deadline trackers</h3><p>Live countdowns that turn amber, orange, then red.</p></div><div class="card"><h3>New file alerts</h3><p>A badge on new or updated files, one click to jump there.</p></div><div class="card"><h3>Live preview</h3><p>Open slides, PDFs and code without downloading.</p></div><div class="card"><h3>ZIP downloader</h3><p>A whole course in one file, sorted into folders.</p></div><div class="card"><h3>Auto downloader</h3><p>New uploads save to a folder you pick.</p></div><div class="card"><h3>Your section only</h3><p>Other sections' items quietly disappear.</p></div><div class="card"><h3>Extended sessions</h3><p>Stay signed in for as long as your browser is open.</p></div></div>
+  <div class="cv-nav"><button id="cvp" aria-label="Previous">&#8592;</button><button id="cvn" aria-label="Next">&#8594;</button></div></div>
 </div></section>
 
 <section id="privacy" class="alt"><div class="w">
@@ -317,10 +317,15 @@ function tick(){const el=(Date.now()-t0)/1000;timers.forEach(t=>{const s=Math.ma
   t.innerHTML=(d?'<span><b>'+d+'</b><i>d</i></span>':'')+'<span><b>'+p2(h)+'</b><i>h</i></span><span><b>'+p2(m)+'</b><i>m</i></span><span><b>'+p2(x)+'</b><i>s</i></span>'})}
 tick();setInterval(tick,1000);
 const hint=document.getElementById('hint');hbBtn.addEventListener('click',()=>hint.classList.add('gone'));
-const cvt=document.getElementById('cvt'),cvp=document.getElementById('cvp'),cvn=document.getElementById('cvn'),cvc=document.getElementById('cvc');
+const cvt=document.getElementById('cvt'),cvp=document.getElementById('cvp'),cvn=document.getElementById('cvn');
 const step=()=>cvt.firstElementChild.getBoundingClientRect().width+16;
-function cvUpd(){const i=Math.round(cvt.scrollLeft/step());cvc.textContent=(Math.min(i,9)+1)+' / 10';cvp.disabled=cvt.scrollLeft<4;cvn.disabled=cvt.scrollLeft+cvt.clientWidth>=cvt.scrollWidth-4}
+function cvUpd(){cvp.disabled=cvt.scrollLeft<4;cvn.disabled=cvt.scrollLeft+cvt.clientWidth>=cvt.scrollWidth-4}
 cvp.onclick=()=>cvt.scrollBy({left:-step(),behavior:'smooth'});cvn.onclick=()=>cvt.scrollBy({left:step(),behavior:'smooth'});
+
+let tc=null,tf=0;
+cvt.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||dn)return;const c=e.target.closest('.card');if(tc&&tc!==c)tr(tc);if(!c)return;tc=c;cancelAnimationFrame(tf);tf=requestAnimationFrame(()=>{const r=c.getBoundingClientRect();c.classList.add('tilt');c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*10+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*8+'deg')})});
+function tr(c){c.classList.remove('tilt');c.style.removeProperty('--rx');c.style.removeProperty('--ry')}
+cvt.addEventListener('pointerleave',()=>{if(tc)tr(tc);tc=null});
 cvt.addEventListener('scroll',cvUpd,{passive:true});addEventListener('resize',cvUpd);cvUpd();
 let dx=0,sx=0,dn=false;cvt.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn=true;sx=e.clientX;dx=cvt.scrollLeft;cvt.classList.add('drag')});
 addEventListener('pointermove',e=>{if(dn)cvt.scrollLeft=dx-(e.clientX-sx)});
