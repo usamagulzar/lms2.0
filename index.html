@@ -33,9 +33,11 @@
 <meta name="twitter:image" content="https://lms20-eight.vercel.app/assets/og-image.png">
 <meta name="twitter:image:alt" content="LMS 2.0 dashboard with live deadline countdowns and course cards">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LMS 2.0 for NUST","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge, Brave","description":"Free browser extension for the NUST LMS: live deadline countdowns, file preview without downloading, course ZIP download, auto-download, dark mode and 8 accent colours.","url":"https://lms20-eight.vercel.app/","image":"https://lms20-eight.vercel.app/assets/og-image.png","downloadUrl":"https://chromewebstore.google.com/detail/lms-20-for-nust/klnonehhaeacpgicjhggfneeckaaobjj","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Usama Gulzar","url":"https://usamagulzar.com/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it safe? Can it see my password?","acceptedAnswer":{"@type":"Answer","text":"No. It never sees or stores your password. You sign in on the real LMS page, and it only talks to lms.nust.edu.pk."}},{"@type":"Question","name":"What data does it use, and where does it go?","acceptedAnswer":{"@type":"Answer","text":"Nowhere. Settings and caches stay in your own browser, and removing the extension deletes them."}},{"@type":"Question","name":"Will it work with my LMS?","acceptedAnswer":{"@type":"Answer","text":"It is built for the NUST LMS at lms.nust.edu.pk, for every school and programme."}},{"@type":"Question","name":"Which browsers are supported?","acceptedAnswer":{"@type":"Answer","text":"Chrome 116 or newer, plus Edge, Brave, Opera, Vivaldi and other Chromium browsers via the Chrome Web Store."}},{"@type":"Question","name":"Is it official? Does it cost anything?","acceptedAnswer":{"@type":"Answer","text":"It is free. LMS 2.0 is an independent student project and is not affiliated with or endorsed by NUST."}}]}]</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
 <style>
 :root{--a:#1d4ed8;--bg:#fff;--alt:#f6f7f9;--fg:#14171f;--mut:#566074;--line:#e3e6ec;--max:1080px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -59,7 +61,7 @@ p{color:var(--mut)}
 .brand img{width:30px;height:30px;border-radius:7px}
 .nav a.l{color:var(--mut);text-decoration:none;font-size:15px}.nav a.l:hover{color:var(--fg)}
 .nav .btn{padding:8px 16px;font-size:15px}
-.hero{padding:72px 0 56px}
+.hero{padding:72px 0 8px}
 .hero .lead{margin:20px 0 28px}
 .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .small{font-size:14px;color:var(--mut);margin-top:14px}
@@ -113,6 +115,26 @@ section{padding:80px 0;border-top:1px solid var(--line)}
 .hb-timer{display:inline-flex;align-items:baseline;gap:9px;font:700 24px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .hb-timer i{font-style:normal;font-size:12px;font-weight:600;opacity:.75;margin-left:2px}
 @media(max-width:860px){.hb-chips{gap:2px 16px}.hb-chips span+span::before{display:none}.hb-grid{grid-template-columns:1fr}.hb-cell{border-left:0;border-top:1px solid #ffffff24}.hb-cell:first-child{border-top:0}.hb-title{font-size:19px}}
+.hbw{position:relative;padding-top:58px}
+.hint{position:absolute;right:46px;top:0;display:flex;flex-direction:column;align-items:flex-end;color:var(--a);pointer-events:none;animation:nudge 1.6s ease-in-out infinite;transition:opacity .25s}
+.hint span{font:600 15px/1 Inter,sans-serif;margin-right:84px;transform:rotate(-4deg);margin-bottom:-2px}
+.hint.gone{opacity:0;animation:none}
+@keyframes nudge{50%{transform:translate(4px,5px)}}
+@media(prefers-reduced-motion:reduce){.hint{animation:none}}
+.hbw .hb{margin-top:0}
+.cv{margin-top:28px;position:relative}
+.cv-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 8px;margin:0 -24px;padding-left:24px;padding-right:24px;scroll-padding-left:24px;cursor:grab;-webkit-overflow-scrolling:touch}
+.cv-track::-webkit-scrollbar{display:none}
+.cv-track.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.card{flex:none;width:min(300px,78vw);scroll-snap-align:start;background:var(--alt);border:1px solid var(--line);border-radius:12px;padding:24px;min-height:190px;display:flex;flex-direction:column}
+.card .n{font-size:13px;font-weight:600;color:var(--a);letter-spacing:.04em}
+.card h3{font-size:20px;margin:14px 0 8px}
+.card p{font-size:15.5px;line-height:1.5}
+.cv-nav{display:flex;gap:8px;margin-top:16px;align-items:center}
+.cv-nav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer;color:var(--fg)}
+.cv-nav button:hover:not(:disabled){background:var(--alt)}.cv-nav button:disabled{opacity:.35;cursor:default}
+.cv-nav span{margin-left:8px;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+@media(min-width:1180px){.cv-track{margin:0;padding-left:2px;scroll-padding-left:2px}}
 .pops{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;align-items:flex-start}
 .pops .shot{width:min(330px,100%)}
 .steps{margin:28px 0 28px 22px;color:var(--mut)}.steps li{margin-top:10px;padding-left:6px}.steps b{color:var(--fg)}
@@ -154,7 +176,35 @@ footer a{color:var(--fg)}
   <p class="lead">A free Chrome extension. See your deadlines first, preview files without downloading, and save a whole course as one ZIP.</p>
   <div class="actions"><a class="btn" data-install href="#install">Add to Chrome, it's free</a><a class="btn o" href="#features">See what it does</a></div>
   <p class="small">Works in Chrome, Edge and Brave. Made by a NUST student; not affiliated with NUST.</p>
-  <div class="shot"><img src="assets/dashboard-light.webp" alt="LMS 2.0 dashboard showing upcoming deadlines with countdowns above course cards" width="1917" height="1075" fetchpriority="high"></div>
+</div></section>
+
+<section style="border:0;padding-top:48px"><div class="w">
+  <h2>Looks the way you like it</h2>
+  <p class="lead">Light or dark, with a sidebar that opens on hover. Drag to compare.</p>
+  <div class="cmp" id="cmp">
+    <img src="assets/dashboard-light.webp" alt="Dashboard in light mode" width="1917" height="1075" loading="lazy">
+    <div class="top"><img src="assets/dashboard-dark.webp" alt="Dashboard in dark mode" width="1918" height="1075" loading="lazy"></div>
+    <div class="bar"><div class="knob">&#8596;</div></div>
+    <span class="lb l">Light</span><span class="lb r">Dark</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare light and dark mode">
+  </div>
+  <h3 style="margin-top:56px">Eight accent colours</h3>
+  <div class="hbw"><div class="hint" id="hint" aria-hidden="true"><span>Click here</span><svg viewBox="0 0 120 70" width="120" height="70" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8c26-8 62-4 82 24 6 8 9 16 10 24"/><path d="M84 46l14 12 10-16"/></svg></div>
+  <div class="hb" id="hb" data-accent="navy">
+    <div class="hb-top">
+      <div><div class="hb-title">Good evening, Usama Gulzar!</div>
+        <div class="hb-chips"><span>BSCS-15</span><span>Section A</span><span>3rd Semester (Fall 2026)</span></div></div>
+      <div class="hb-acc"><button class="hb-btn" id="hbBtn" aria-expanded="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.500" r="1"/><circle cx="16" cy="10" r="1"/></svg>Accent</button>
+        <div class="hb-pop" id="hbPop" hidden><p>Accent colour</p><div class="hb-row" id="hbRow" role="radiogroup"></div></div></div>
+    </div>
+    <div class="hb-due"><div class="hb-head">Upcoming deadlines</div>
+      <div class="hb-grid">
+        <div class="hb-cell" data-st="ok"><div class="hb-meta"><b>EE-347</b><span>Computer Networks</span></div><div class="hb-t">Assignment 2 Subnetting</div><div class="hb-when">Assignment &middot; Due Thu, Dec 17, 11:59 PM</div><div class="hb-clock"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="hb-timer" data-end="105178"></span><em>left</em></div></div>
+        <div class="hb-cell" data-st="soon"><div class="hb-meta"><b>CS-272</b><span>Artificial Intelligence</span></div><div class="hb-t">Lab 12 Submission</div><div class="hb-when">Assignment &middot; Due Fri, Dec 18, 12:00 AM</div><div class="hb-clock"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="hb-timer" data-end="61200"></span><em>left</em></div></div>
+        <div class="hb-cell" data-st="urgent"><div class="hb-meta"><b>CS-250</b><span>Data Structures</span></div><div class="hb-t">Lab 13 Submission</div><div class="hb-when">Assignment &middot; Due Wed, Dec 16, 11:59 PM</div><div class="hb-clock"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="hb-timer" data-end="8400"></span><em>left</em></div></div>
+      </div></div>
+  </div></div>
+  <p class="small">Click Accent to try them. This is the dashboard header from the extension.</p>
 </div></section>
 
 <section id="features" class="alt"><div class="w">
@@ -192,34 +242,6 @@ footer a{color:var(--fg)}
   </div>
 </div></section>
 
-<section><div class="w">
-  <h2>Looks the way you like it</h2>
-  <p class="lead">Light or dark, with a sidebar that opens on hover. Drag to compare.</p>
-  <div class="cmp" id="cmp">
-    <img src="assets/dashboard-light.webp" alt="Dashboard in light mode" width="1917" height="1075" loading="lazy">
-    <div class="top"><img src="assets/dashboard-dark.webp" alt="Dashboard in dark mode" width="1918" height="1075" loading="lazy"></div>
-    <div class="bar"><div class="knob">&#8596;</div></div>
-    <span class="lb l">Light</span><span class="lb r">Dark</span>
-    <input type="range" min="0" max="100" value="50" aria-label="Compare light and dark mode">
-  </div>
-  <h3 style="margin-top:56px">Eight accent colours</h3>
-  <div class="hb" id="hb" data-accent="navy">
-    <div class="hb-top">
-      <div><div class="hb-title">Good evening, Usama Gulzar!</div>
-        <div class="hb-chips"><span>BSCS-15</span><span>Section A</span><span>3rd Semester (Fall 2026)</span></div></div>
-      <div class="hb-acc"><button class="hb-btn" id="hbBtn" aria-expanded="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.500" r="1"/><circle cx="16" cy="10" r="1"/></svg>Accent</button>
-        <div class="hb-pop" id="hbPop" hidden><p>Accent colour</p><div class="hb-row" id="hbRow" role="radiogroup"></div></div></div>
-    </div>
-    <div class="hb-due"><div class="hb-head">Upcoming deadlines</div>
-      <div class="hb-grid">
-        <div class="hb-cell" data-st="ok"><div class="hb-meta"><b>EE-347</b><span>Computer Networks</span></div><div class="hb-t">Assignment 2 Subnetting</div><div class="hb-when">Assignment &middot; Due Thu, Dec 17, 11:59 PM</div><div class="hb-clock"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="hb-timer" data-end="105178"></span><em>left</em></div></div>
-        <div class="hb-cell" data-st="soon"><div class="hb-meta"><b>CS-272</b><span>Artificial Intelligence</span></div><div class="hb-t">Lab 12 Submission</div><div class="hb-when">Assignment &middot; Due Fri, Dec 18, 12:00 AM</div><div class="hb-clock"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="hb-timer" data-end="61200"></span><em>left</em></div></div>
-        <div class="hb-cell" data-st="urgent"><div class="hb-meta"><b>CS-250</b><span>Data Structures</span></div><div class="hb-t">Lab 13 Submission</div><div class="hb-when">Assignment &middot; Due Wed, Dec 16, 11:59 PM</div><div class="hb-clock"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="hb-timer" data-end="8400"></span><em>left</em></div></div>
-      </div></div>
-  </div>
-  <p class="small">Click Accent to try them. This is the dashboard header from the extension.</p>
-</div></section>
-
 <section class="alt"><div class="w">
   <h2>The toolbar popup</h2>
   <p class="lead">Next deadline, this week's work and your courses, one click from any tab.</p>
@@ -230,8 +252,9 @@ footer a{color:var(--fg)}
 </div></section>
 
 <section><div class="w">
-  <h2>All ten, in short</h2>
-  <div class="tags"><span>Live preview</span><span>New design + sidebar</span><span>Deadline trackers</span><span>Your section only</span><span>Extended sessions</span><span>ZIP downloader</span><span>Auto downloader</span><span>8 accent colours</span><span>Dark mode</span><span>New file alerts</span></div>
+  <h2>Ten things it adds</h2>
+  <div class="cv"><div class="cv-track" id="cvt"><div class="card"><div class="n">01 / 10</div><h3>Live preview</h3><p>Open slides, PDFs and code without downloading.</p></div><div class="card"><div class="n">02 / 10</div><h3>New design + sidebar</h3><p>A cleaner LMS. The sidebar opens on hover; Ctrl+B pins it.</p></div><div class="card"><div class="n">03 / 10</div><h3>Deadline trackers</h3><p>Live countdowns that turn amber, orange, then red.</p></div><div class="card"><div class="n">04 / 10</div><h3>Your section only</h3><p>Other sections' items quietly disappear.</p></div><div class="card"><div class="n">05 / 10</div><h3>Extended sessions</h3><p>Stay signed in for as long as your browser is open.</p></div><div class="card"><div class="n">06 / 10</div><h3>ZIP downloader</h3><p>A whole course in one file, sorted into folders.</p></div><div class="card"><div class="n">07 / 10</div><h3>Auto downloader</h3><p>New uploads save to a folder you pick.</p></div><div class="card"><div class="n">08 / 10</div><h3>8 accent colours</h3><p>Blue, Teal, Gold, Crimson, Pink, Violet, Emerald, Orange.</p></div><div class="card"><div class="n">09 / 10</div><h3>Dark mode</h3><p>Light, dark or automatic.</p></div><div class="card"><div class="n">10 / 10</div><h3>New file alerts</h3><p>A badge on new or updated files, one click to jump there.</p></div></div>
+  <div class="cv-nav"><button id="cvp" aria-label="Previous">&#8592;</button><button id="cvn" aria-label="Next">&#8594;</button><span id="cvc">1 / 10</span></div></div>
 </div></section>
 
 <section id="privacy" class="alt"><div class="w">
@@ -293,6 +316,15 @@ const t0=Date.now(),timers=[...document.querySelectorAll('.hb-timer')],p2=n=>Str
 function tick(){const el=(Date.now()-t0)/1000;timers.forEach(t=>{const s=Math.max(0,Math.floor(+t.dataset.end-el)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
   t.innerHTML=(d?'<span><b>'+d+'</b><i>d</i></span>':'')+'<span><b>'+p2(h)+'</b><i>h</i></span><span><b>'+p2(m)+'</b><i>m</i></span><span><b>'+p2(x)+'</b><i>s</i></span>'})}
 tick();setInterval(tick,1000);
+const hint=document.getElementById('hint');hbBtn.addEventListener('click',()=>hint.classList.add('gone'));
+const cvt=document.getElementById('cvt'),cvp=document.getElementById('cvp'),cvn=document.getElementById('cvn'),cvc=document.getElementById('cvc');
+const step=()=>cvt.firstElementChild.getBoundingClientRect().width+16;
+function cvUpd(){const i=Math.round(cvt.scrollLeft/step());cvc.textContent=(Math.min(i,9)+1)+' / 10';cvp.disabled=cvt.scrollLeft<4;cvn.disabled=cvt.scrollLeft+cvt.clientWidth>=cvt.scrollWidth-4}
+cvp.onclick=()=>cvt.scrollBy({left:-step(),behavior:'smooth'});cvn.onclick=()=>cvt.scrollBy({left:step(),behavior:'smooth'});
+cvt.addEventListener('scroll',cvUpd,{passive:true});addEventListener('resize',cvUpd);cvUpd();
+let dx=0,sx=0,dn=false;cvt.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn=true;sx=e.clientX;dx=cvt.scrollLeft;cvt.classList.add('drag')});
+addEventListener('pointermove',e=>{if(dn)cvt.scrollLeft=dx-(e.clientX-sx)});
+addEventListener('pointerup',()=>{if(!dn)return;dn=false;cvt.classList.remove('drag');cvt.scrollTo({left:Math.round(cvt.scrollLeft/step())*step(),behavior:'smooth'})});
 const zoom=document.getElementById('zoom'),bigImg=document.getElementById('big');
 document.querySelectorAll('.shot').forEach(d=>{d.tabIndex=0;const o=()=>{const i=d.querySelector('img');bigImg.src=i.src;bigImg.alt=i.alt;zoom.showModal()};d.addEventListener('click',o);d.addEventListener('keydown',e=>{if(e.key==='Enter')o()})});
 zoom.onclick=()=>zoom.close();
