@@ -181,9 +181,9 @@ footer a{color:var(--fg)}
 <main id="top">
 <section class="hero" style="border:0"><div class="w">
   <h1>A better NUST LMS, right in your browser.</h1>
-  <p class="lead">A free Chrome extension. See your deadlines first, preview files without downloading, and save a whole course as one ZIP.</p>
+  <p class="lead">A free <span data-browser>Chrome</span> extension. See your deadlines first, preview files without downloading, and save a whole course as one ZIP.</p>
   <div class="actions"><a class="btn" data-install href="#install">Add to Chrome, it's free</a><a class="btn o" href="#features">See what it does</a></div>
-  <p class="small">Works in Chrome, Edge and Brave. Made by a NUST student; not affiliated with NUST.</p>
+  <p class="small"><span data-works>Works in Chrome, Edge, Brave and Firefox.</span> Made by a NUST student; not affiliated with NUST.</p>
 </div></section>
 
 <section style="border:0;padding-top:48px"><div class="w">
@@ -319,10 +319,13 @@ footer a{color:var(--fg)}
 <script>
 const INSTALL_URL="https://chromewebstore.google.com/detail/lms-20-for-nust/klnonehhaeacpgicjhggfneeckaaobjj";
 const FIREFOX_URL="https://addons.mozilla.org/en-US/firefox/addon/lms-2-0-for-nust/",isFx=/Firefox\//.test(navigator.userAgent);
-// Firefox visitors get the Firefox add-on on every install button; everyone else gets the Chrome Web Store.
-document.querySelectorAll('[data-install]').forEach(a=>{a.href=isFx?FIREFOX_URL:INSTALL_URL;a.target="_blank";a.rel="noopener";if(isFx)a.textContent=a.textContent.replace('Chrome','Firefox')});
-if(isFx){document.querySelectorAll('[data-other]').forEach(a=>{a.href=INSTALL_URL;a.textContent='Get it for Chrome'});
-  document.querySelectorAll('#install .steps li:first-child').forEach(li=>{li.innerHTML='<b>Add to Firefox</b> from Firefox Add-ons.'})}
+// Name the visitor's own browser. Firefox gets the Firefox add-on; Edge, Brave and the rest install from the Chrome Web Store.
+const ua=navigator.userAgent,who=isFx?'Firefox':/Edg\//.test(ua)?'Edge':navigator.brave?'Brave':'Chrome';
+document.querySelectorAll('[data-install]').forEach(a=>{a.href=isFx?FIREFOX_URL:INSTALL_URL;a.target="_blank";a.rel="noopener";a.textContent=a.textContent.replace('Chrome',who)});
+if(who!=='Chrome'){document.querySelectorAll('[data-browser]').forEach(e=>{e.textContent=who});
+  document.querySelectorAll('[data-works]').forEach(e=>{e.textContent='Works in '+who+'.'});
+  document.querySelectorAll('#install .steps li:first-child').forEach(li=>{li.innerHTML='<b>Add to '+who+'</b> from '+(isFx?'Firefox Add-ons.':'the Chrome Web Store.')})}
+if(isFx)document.querySelectorAll('[data-other]').forEach(a=>{a.href=INSTALL_URL;a.textContent='Get it for Chrome'});
 const mcta=document.getElementById('mcta');
 addEventListener('scroll',()=>mcta.classList.toggle('on',scrollY>600&&scrollY<document.body.scrollHeight-innerHeight-400),{passive:true});
 const cmp=document.getElementById('cmp');cmp.querySelector('input').addEventListener('input',e=>cmp.style.setProperty('--p',e.target.value+'%'));
