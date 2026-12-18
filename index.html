@@ -274,8 +274,8 @@ footer a{color:var(--fg)}
 <section id="install"><div class="w">
   <h2>Install it</h2>
   <ol class="steps"><li><b>Add to Chrome</b> from the Web Store.</li><li><b>Open lms.nust.edu.pk</b> and sign in.</li><li><b>Done.</b> Pin the icon for one-click deadlines.</li></ol>
-  <a class="btn" data-install href="#install">Add to Chrome, it's free</a>
-  <p class="small">Chrome 116+, Edge, Brave, Opera or Vivaldi. Firefox is on the way.</p>
+  <div class="actions"><a class="btn" data-install href="#install">Add to Chrome, it's free</a><a class="btn o" data-other href="https://addons.mozilla.org/en-US/firefox/addon/lms-2-0-for-nust/" target="_blank" rel="noopener">Get it for Firefox</a></div>
+  <p class="small">Chrome 116+, Edge, Brave, Opera, Vivaldi or <a href="https://addons.mozilla.org/en-US/firefox/addon/lms-2-0-for-nust/" target="_blank" rel="noopener">Firefox</a>.</p>
   <a class="xcard" href="https://qalam.muhammadtalha.com/" target="_blank" rel="noopener">
     <div>
       <div class="k">Using Qalam too?</div>
@@ -292,7 +292,7 @@ footer a{color:var(--fg)}
     <details><summary>Is it safe? Can it see my password?</summary><p>No. You sign in on the real LMS page, and it only talks to lms.nust.edu.pk. It never submits or changes anything.</p></details>
     <details><summary>What data does it use?</summary><p>Only settings and caches in your own browser. Nothing is sent anywhere. <a href="PRIVACY.md">Privacy policy</a>.</p></details>
     <details><summary>Will it work with my LMS?</summary><p>If you use lms.nust.edu.pk, yes, for every school and programme. Not other universities or Qalam. For Qalam, try <a href="https://qalam.muhammadtalha.com/" target="_blank" rel="noopener">Qalam 2.0</a>.</p></details>
-    <details><summary>Which browsers?</summary><p>Chrome 116+, Edge, Brave, Opera and Vivaldi. Firefox is on the way.</p></details>
+    <details><summary>Which browsers?</summary><p>Chrome 116+, Edge, Brave, Opera, Vivaldi and <a href="https://addons.mozilla.org/en-US/firefox/addon/lms-2-0-for-nust/" target="_blank" rel="noopener">Firefox</a>.</p></details>
     <details><summary>Will I still get logged out?</summary><p>Not while your browser is open. Any fixed limit set by NUST still applies.</p></details>
     <details><summary>Does it download other sections' files?</summary><p>No. Other sections' items and solutions are skipped.</p></details>
     <details><summary>Can I go back to the normal look?</summary><p>Yes. Turn off "LMS 2.0 theme" in the popup settings.</p></details>
@@ -318,7 +318,11 @@ footer a{color:var(--fg)}
 
 <script>
 const INSTALL_URL="https://chromewebstore.google.com/detail/lms-20-for-nust/klnonehhaeacpgicjhggfneeckaaobjj";
-document.querySelectorAll('[data-install]').forEach(a=>{a.href=INSTALL_URL;a.target="_blank";a.rel="noopener"});
+const FIREFOX_URL="https://addons.mozilla.org/en-US/firefox/addon/lms-2-0-for-nust/",isFx=/Firefox\//.test(navigator.userAgent);
+// Firefox visitors get the Firefox add-on on every install button; everyone else gets the Chrome Web Store.
+document.querySelectorAll('[data-install]').forEach(a=>{a.href=isFx?FIREFOX_URL:INSTALL_URL;a.target="_blank";a.rel="noopener";if(isFx)a.textContent=a.textContent.replace('Chrome','Firefox')});
+if(isFx){document.querySelectorAll('[data-other]').forEach(a=>{a.href=INSTALL_URL;a.textContent='Get it for Chrome'});
+  document.querySelectorAll('#install .steps li:first-child').forEach(li=>{li.innerHTML='<b>Add to Firefox</b> from Firefox Add-ons.'})}
 const mcta=document.getElementById('mcta');
 addEventListener('scroll',()=>mcta.classList.toggle('on',scrollY>600&&scrollY<document.body.scrollHeight-innerHeight-400),{passive:true});
 const cmp=document.getElementById('cmp');cmp.querySelector('input').addEventListener('input',e=>cmp.style.setProperty('--p',e.target.value+'%'));

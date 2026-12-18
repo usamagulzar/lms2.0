@@ -11,6 +11,7 @@ Live deadline countdowns · preview files without downloading · whole-course ZI
 <br>
 
 [![Add to Chrome](https://img.shields.io/badge/Add%20to%20Chrome-Free-1a73e8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/lms-20-for-nust/klnonehhaeacpgicjhggfneeckaaobjj)
+[![Add to Firefox](https://img.shields.io/badge/Add%20to%20Firefox-Free-ff7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/en-US/firefox/addon/lms-2-0-for-nust/)
 [![Works in Edge](https://img.shields.io/badge/Works%20in%20Edge%20%26%20Brave-Chrome%20Web%20Store-0c59a4?style=for-the-badge&logo=microsoftedge&logoColor=white)](https://chromewebstore.google.com/detail/lms-20-for-nust/klnonehhaeacpgicjhggfneeckaaobjj)
 
 [![Version](https://img.shields.io/chrome-web-store/v/klnonehhaeacpgicjhggfneeckaaobjj?label=version&color=135494)](https://chromewebstore.google.com/detail/lms-20-for-nust/klnonehhaeacpgicjhggfneeckaaobjj)
@@ -157,7 +158,7 @@ It's built for the **NUST LMS at lms.nust.edu.pk**, for every school (SEECS, SMM
 <summary><b>Which browsers are supported?</b></summary>
 <br>
 
-Google Chrome 116 or newer, plus Microsoft Edge, Brave, Opera, Vivaldi and other Chromium browsers, all through the Chrome Web Store. Chrome on phones doesn't support extensions, so use it on your laptop or desktop. A Firefox version (desktop and Android) is on the way.
+Google Chrome 116 or newer, plus Microsoft Edge, Brave, Opera, Vivaldi and other Chromium browsers, all through the Chrome Web Store, and Firefox through [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/lms-2-0-for-nust/). Chrome on phones doesn't support extensions, so use it on your laptop or desktop.
 </details>
 
 <details>
